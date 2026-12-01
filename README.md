@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Virtual plant, sensor adapter, controller state, bounded actuator simulator. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use simulation only; implement fixed-step control of a simple bounded plant with saturation and safe stopped state; virtual clock and watchdog, no real hardware deployment.
+
+### Executable acceptance workload
+Track synthetic setpoint, inject sensor dropout and missed tick, confirm simulated output remains bounded and stops on timeout.
+
+### Formal obligations
+Bounded output, deadline miss handling and safe simulated state under stated plant assumptions. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Tick jitter, tracking error and allocations. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
